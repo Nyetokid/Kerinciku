@@ -20,7 +20,9 @@ Environment=HOST=127.0.0.1
 Environment=DB_PATH=/var/lib/kerinciku-stats/stats.db
 Environment=GEO_DB=/opt/kerinciku-stats/geo/city.mmdb
 Environment=WATCH_RELEASE=1
-ExecStart=/usr/bin/node /opt/kerinciku-stats/current/index.mjs
+# Node from nodejs.org, unpacked under /opt; /opt/node-v26 points at the
+# current 26.x release. The distribution's nodejs package is not used.
+ExecStart=/opt/node-v26/bin/node /opt/kerinciku-stats/current/index.mjs
 Restart=always
 RestartSec=2
 

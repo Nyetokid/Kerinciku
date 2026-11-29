@@ -81,7 +81,9 @@ systemd config (see *Changing the server config*).
 7. **Server config** — install the nginx files by hand (see *Changing the server config*).
    Without them the site does not show at all: nginx keeps looking for files in the site
    root, not in `current`.
-8. **Collector** — Node 22.13 or newer at `/usr/bin/node`, then, from the admin account:
+8. **Collector** — Node 22.13 or newer at `/opt/node-v26/bin/node`, the path in the unit (Node from
+   nodejs.org, unpacked under `/opt`, with `/opt/node-v26` pointing at the current 26.x), then, from
+   the admin account:
 
    ```sh
    sudo mkdir -p /opt/kerinciku-stats/releases /opt/kerinciku-stats/geo
