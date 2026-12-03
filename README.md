@@ -6,7 +6,7 @@ Every stamp opens one short fact and one word in the Kerinci language.
 
 **[Play it at kerinciku.web.id →](https://kerinciku.web.id)**
 
-[![CI](https://github.com/XNyetok/Kerinciku/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/XNyetok/Kerinciku/actions/workflows/ci.yml)
+[![CI](https://github.com/Nyetokid/Kerinciku/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Nyetokid/Kerinciku/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f9e5b)](LICENSE)
 
 | Map | A game |
