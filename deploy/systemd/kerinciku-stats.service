@@ -1,6 +1,6 @@
 [Unit]
 Description=Jelajah Kerinci telemetry collector
-Documentation=https://github.com/XNyetok/Kerinciku/blob/main/docs/telemetry.md
+Documentation=https://github.com/Nyetokid/Kerinciku/blob/main/docs/telemetry.md
 After=network.target
 # It stops by itself on every deploy and is started again: never give up on it.
 StartLimitIntervalSec=0
