@@ -33,7 +33,7 @@ export const HEADERS = {
 };
 
 /**
- * The policy of the new game (game/), on the staging site
+ * The 3D benchmark's preview policy, checked against the staging reference
  * (deploy/nginx/kerinciku-dev-rewrite.conf). It differs from CSP only where the decoders
  * of the 3D files need it: blob: for the workers they start and the textures they unpack,
  * and 'unsafe-eval'. The Basis texture transcoder that ships with three.js is built with

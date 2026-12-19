@@ -1,7 +1,7 @@
 # Jelajah Kerinci
 
 A browser game for children in the first years of primary school in Kerinci, Sumatra.
-They explore a map of Kerinci, play a short mini-game at each place, and collect stamps.
+They explore six places on a map, play five available mini-games and collect stamps.
 Every stamp opens one short fact and one word in the Kerinci language.
 
 **[Play it at kerinciku.web.id →](https://kerinciku.web.id)**
@@ -28,18 +28,18 @@ sounds about 1.2 MB more, and after one visit it plays without a connection.
 | Danau Kerinci | Tangkap Ikan (fishing) | Slide the boat to catch fish, steer clear of the water hyacinth (40 seconds). |
 | Gunung Kerinci | Mendaki Gunung (the climb) | Not open yet: the summit stays locked on the map while more places are added. |
 
-No game can be lost. Each one always gives a stamp with one to three stars, and a child
-may replay it for more stars.
+Each playable game gives a stamp with one to three stars, and a child may replay it for
+more stars. The locked summit does not count towards completing the stamp book.
 
 ## Running it locally
 
 Nothing needs building. The simplest way is to open `index.html` in a browser.
 
 To run it the way the live site does, with the same security policy, use the small server
-that comes with the project (Node 22 or newer):
+that comes with the project. Use the Node version in `.nvmrc` for the full test suite:
 
 ```sh
-npm install
+npm ci
 npm run serve        # http://127.0.0.1:8765
 ```
 
@@ -48,25 +48,28 @@ npm run serve        # http://127.0.0.1:8765
 ```sh
 npm run check        # files, places on the map and the security policy agree
 npm test             # the game clock, saved progress, the build, the collector, the deploy script, the privacy check
-npm run test:e2e     # plays all six games in a browser (phone and desktop)
+npm run test:e2e     # browser checks for gameplay, the locked summit and the 3D benchmark
 npm run build        # copies the site into dist/ and checks its size
-npm run game:build   # type checks and builds the new game (game/) into game/dist/
+npm run game:build   # builds the earlier 3D benchmark into game/dist/
 ```
 
 The browser tests need Chromium once: `npx playwright install chromium`.
 
 ## Text and the Kerinci language
 
-Everything a player reads is in `js/strings.js`, in Indonesian, and nowhere else. The
-words in the Kerinci language have been confirmed by a native speaker:
+The game uses Indonesian text from `js/strings.js`, with static labels in `index.html`
+and `manifest.webmanifest`. The following words are documented in `js/strings.js`
+as confirmed by a native speaker:
 
 | Word | Meaning used | Where |
 | --- | --- | --- |
 | Apo kabar, uhang Kincai? | How are you, people of Kerinci? | Title screen |
 | aro | a fig tree, a kind of banyan | Kayu Aro |
 | imbo | forest | Rimba TNKS |
+| kudo | horse | Rentak Kudo |
 | kulit manaih | cinnamon | Sungai Penuh |
 | aye | water | Danau Kerinci |
+| Kincai | Kerinci | Gunung Kerinci (locked) |
 
 Dialects differ from village to village. Corrections from native speakers are very
 welcome: open an issue, or send a pull request that changes `js/strings.js`. A word that
@@ -95,7 +98,7 @@ icons/                  app icons
 audio/                  recorded effects, music and narration (docs/audio.md)
 
 server/                 the collector of those counts and its panel (Node, SQLite)
-game/                   the new game, in progress: TypeScript, Vite, tried on the staging site
+game/                   standalone 3D benchmark (TypeScript, Vite, Three.js), not staging
 scripts/                build, local server, checks
 tests/                  unit tests and browser tests
 deploy/                 server script, nginx config, the collector's service
@@ -104,7 +107,7 @@ docs/telemetry.md       what is counted, what never is, and the panel
 docs/audio.md           where the sounds come from and how to replace one
 ```
 
-The game ships no libraries and no image files: pictures are drawn in SVG, which keeps
+The children's game uses no runtime libraries. Its scenes are drawn in SVG, which keeps
 the part a game needs before it can be played small. The sounds in `audio/` are fetched
 after the page has loaded, and the game plays without them: until a sound has arrived, the
 browser synthesises a stand-in.

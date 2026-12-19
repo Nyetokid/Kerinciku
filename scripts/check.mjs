@@ -135,7 +135,7 @@ for (const f of nginx) {
 }
 for (const f of Object.keys(NGINX_POLICIES)) check(nginx.includes(f), `scripts/site.mjs names deploy/nginx/${f}, which does not exist`);
 
-// 7b. The new game's page (game/index.html) keeps to its policy too: Vite bundles its
+// 7b. The 3D benchmark (game/index.html) keeps to its policy too: Vite bundles its
 //     script and style into files, so nothing inline may be written into the page.
 const gameHtml = read('game/index.html');
 check(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(gameHtml), 'game/index.html has an inline <script>');

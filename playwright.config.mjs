@@ -11,7 +11,7 @@ const GAME_TESTS = /[\\/]e2e[\\/]game[\\/]/;
  * headers): the tests play every game to the end, so a broken game, a blocked script or
  * a lost stamp fails here.
  *
- * The new game (game/dist/, served by `vite preview` with the staging site's headers):
+ * The 3D benchmark (game/dist/, served locally by `vite preview`):
  * tests in tests/e2e/game/.
  */
 export default defineConfig({
@@ -28,7 +28,7 @@ export default defineConfig({
   projects: [
     { name: 'phone', testIgnore: GAME_TESTS, use: { ...devices['Pixel 7'] } },
     { name: 'desktop', testIgnore: GAME_TESTS, use: { ...devices['Desktop Chrome'], viewport: { width: 1000, height: 780 } } },
-    // The new game is played with the phone held sideways (landscape). It needs WebGL2:
+    // The benchmark runs in landscape and needs WebGL2:
     // where there is no GPU (CI), Chromium draws with SwiftShader.
     {
       name: 'game',

@@ -1,17 +1,8 @@
 name: Staging
 
-# Builds the new game (game/) and puts it on the staging site,
-# https://dev.kerinciku.web.id, so it can be tried on real phones over a real
-# connection. Players never get it from here: the live game changes only when a
-# release is published (release.yml, then deploy.yml).
-#
-# A merge to main that touches the new game deploys it. To try a branch before
-# it is merged:
-#
-#   gh workflow run staging.yml --ref <branch>
-#
-# The build runs without any secret. Only the deploy job, which runs no code from
-# npm, holds the deploy key. See docs/deploy.md, Staging.
+# Legacy 3D benchmark. The current staging site is published separately.
+# Keep STAGING_ENABLED=false here so this workflow only builds the benchmark.
+# See docs/deploy.md, Staging.
 on:
   push:
     branches: [main]
@@ -33,7 +24,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build the new game
+    name: Build the 3D benchmark
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -74,7 +65,7 @@ jobs:
   deploy:
     name: Deploy to staging
     needs: build
-    # STAGING_ENABLED=true once the staging site exists on the server (docs/deploy.md).
+    # Historical deploy job. Do not enable a second publisher for this site.
     if: vars.STAGING_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -127,7 +118,7 @@ jobs:
           # Absolute, at least two levels deep, no "..", no spaces or shell characters,
           # and the staging site's own folder: never the live site's.
           [[ "$STAGING_PATH" =~ ^/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$ ]] && [[ "$STAGING_PATH" != *..* ]] \
-            || { echo "::error::STAGING_PATH must be an absolute path like /www/wwwroot/site"; failed=1; }
+            || { echo "::error::STAGING_PATH must be a valid absolute site path"; failed=1; }
           [[ "$STAGING_PATH" == */dev.kerinciku.web.id ]] \
             || { echo "::error::STAGING_PATH must be the root of dev.kerinciku.web.id"; failed=1; }
           [ "$STAGING_PATH" != "$DEPLOY_PATH" ] || { echo "::error::STAGING_PATH is the live site's root"; failed=1; }
@@ -216,7 +207,7 @@ jobs:
           # The headers come from the server config, not from the build.
           headers=$(curl -fsSI "${SITE}/")
           grep -qi "^content-security-policy:.*'unsafe-eval'" <<<"$headers" \
-            || { echo "::error::staging does not send the new game's Content-Security-Policy; install deploy/nginx/kerinciku-dev-rewrite.conf (docs/deploy.md)"; exit 1; }
+            || { echo "::error::staging does not send the benchmark policy; review docs/deploy.md"; exit 1; }
           grep -qi '^x-robots-tag:.*noindex' <<<"$headers" \
             || { echo "::error::staging does not send X-Robots-Tag: noindex"; exit 1; }
 

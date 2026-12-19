@@ -98,7 +98,7 @@ jobs:
           [[ "$DEPLOY_HOST" =~ ^[A-Za-z0-9.:-]+$ ]] || { echo "::error::DEPLOY_HOST has unexpected characters"; failed=1; }
           # Absolute, at least two levels deep, no "..", no spaces or shell characters.
           [[ "$DEPLOY_PATH" =~ ^/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$ ]] && [[ "$DEPLOY_PATH" != *..* ]] \
-            || { echo "::error::DEPLOY_PATH must be an absolute path like /www/wwwroot/site"; failed=1; }
+            || { echo "::error::DEPLOY_PATH must be a valid absolute site path"; failed=1; }
           exit "$failed"
 
       - name: Set up SSH
@@ -186,7 +186,7 @@ jobs:
             -H 'User-Agent: kerinciku-deploy-bot' --data '{"type":"smoke"}' "${SITE}/api/beacon")
           echo "$code POST /api/beacon"
           [ "$code" = "204" ] || [ "$code" = "422" ] \
-            || { echo "::error::the beacon answered $code; install deploy/nginx (docs/deploy.md)"; exit 1; }
+            || { echo "::error::the beacon answered $code; review docs/deploy.md"; exit 1; }
           code=$(curl -sS -o /dev/null -w '%{http_code}' "${SITE}/api/stats")
           echo "$code GET /api/stats"
           [ "$code" = "401" ] || { echo "::error::the panel's numbers are not behind a password ($code)"; exit 1; }
@@ -194,7 +194,7 @@ jobs:
           # The security headers come from the server config, not from the release.
           headers=$(curl -fsSI "${SITE}/")
           grep -qi '^content-security-policy:' <<<"$headers" \
-            || { echo "::error::the live site sends no Content-Security-Policy; install deploy/nginx (docs/deploy.md)"; exit 1; }
+            || { echo "::error::the live site sends no Content-Security-Policy; review docs/deploy.md"; exit 1; }
 
       - name: Roll back after a failed smoke test
         if: failure() && steps.smoke.conclusion == 'failure'

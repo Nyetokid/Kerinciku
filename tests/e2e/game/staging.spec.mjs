@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-// The new game, built and served with the staging site's headers
+// The 3D benchmark, built and served locally with the staging reference headers
 // (playwright.config.mjs). A script, style or worker the policy blocks shows up here as
 // a console or page error.
 

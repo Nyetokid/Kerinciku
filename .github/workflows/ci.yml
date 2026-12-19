@@ -73,8 +73,7 @@ jobs:
       - name: Check the nginx config
         run: |
           set -euo pipefail
-          # The files are includes, so wrap them the way the panel does: the rules
-          # inside each site's server block, the rate limit zones at http level.
+          # Test the reference includes in server and http contexts respectively.
           mkdir -p "$RUNNER_TEMP/nginx"
           cat > "$RUNNER_TEMP/nginx/nginx.conf" <<'EOF'
           events {}
@@ -146,9 +145,8 @@ jobs:
           BUILD_LABEL: ${{ steps.label.outputs.label }}
         run: npm run build
 
-      # The new game (game/) goes to the staging site only (staging.yml); here it
-      # is type checked and built so a broken change cannot be merged.
-      - name: Type check and build the new game
+      # The standalone benchmark is tested but is not part of a release.
+      - name: Type check and build the 3D benchmark
         env:
           BUILD_LABEL: ${{ steps.label.outputs.label }}
         run: npm run game:build

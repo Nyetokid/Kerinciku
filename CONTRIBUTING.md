@@ -16,7 +16,8 @@ The help needed most right now is not code: **corrections to the Kerinci words**
    brew install gitleaks
    ```
 
-4. Run `npm run check && npm test`, and `npm run test:e2e` when the game itself changed.
+4. Install the locked dependencies with `npm ci`. Run `npm run check && npm test && npm run build`,
+   and `npm run test:e2e` when the game itself changed.
 5. Check that `git status` shows only the files you meant to change.
 
 ## What we will not merge
@@ -34,8 +35,9 @@ The repository is public and permissive, so a few rules are absolute.
 - **No generated noise.** Do not commit `node_modules/`, `dist/`, test reports or editor
   caches.
 
-If a secret or personal data reaches a commit anyway, rotate the secret first, then rewrite
-history. Deleting the file in a later commit is not enough: it stays in the public history.
+If a secret or personal data reaches a commit, stop publishing and follow
+[SECURITY.md](SECURITY.md). Revoke or rotate exposed credentials. Deleting a file in a
+later commit does not remove it from public history.
 
 ## Content about Kerinci
 
@@ -69,7 +71,7 @@ chore: pin gitleaks to 8.30.1
 Keep the subject under 72 characters. Use the body for the *why*, not a replay of the
 diff. Do not add co-author trailers, generated-by footers, emoji, or marketing tone.
 
-Indonesian or English are both fine in issues and in commit bodies.
+Write commit messages and pull requests in English. Issues may be in Indonesian or English.
 
 ## Pull requests
 

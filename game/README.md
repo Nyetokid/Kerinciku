@@ -1,9 +1,9 @@
-# The new game (in progress)
+# Market benchmark (3D prototype)
 
-A life-sim set in Kerinci, built one area at a time, played in the browser with the phone
-held sideways. Nothing here reaches players yet: it is tried on the staging site,
-`https://dev.kerinciku.web.id` (`docs/deploy.md`, Staging), while the children's game
-stays live at `kerinciku.web.id`.
+This directory preserves the earlier WebGL2 experiment. Build and test it locally.
+It is neither the children's game at `kerinciku.web.id` nor the browser demo now served
+at `dev.kerinciku.web.id`. Changes here do not publish either site. See
+[Staging](../docs/deploy.md#staging).
 
 TypeScript, Vite and Three.js (WebGL2). Everything a player reads is in
 `src/strings.ts`, in Indonesian.
@@ -11,16 +11,16 @@ TypeScript, Vite and Three.js (WebGL2). Everything a player reads is in
 ```sh
 npm run game:dev       # http://127.0.0.1:5173
 npm run game:build     # type check, then build into game/dist/
-npm run game:preview   # serve game/dist/ with the staging site's headers
+npm run game:preview   # serve game/dist/ locally with the benchmark headers
 npx playwright test --project=game
 ```
 
 ## The tech prototype
 
-What is here now is a technical prototype: a slice of a market (copies of one baked
-stall), the player, residents walking about, a joystick that appears under the thumb,
-tap-to-walk, and the fixed camera. It exists to measure frame rate, download size and
-memory on real phones before the game itself is planned in detail.
+The prototype shows a slice of a market (copies of one baked stall), the player,
+walking residents, a joystick that appears under the thumb, tap-to-walk and a fixed
+camera. Its frame rate, download size and memory estimates apply only to this scene,
+not to the current staging game.
 
 The numbers in the corner: frames per second (and the slowest 1%), draw calls and
 triangles, the canvas size, the JS heap (Chrome only), an estimate of GPU memory, what was
@@ -36,7 +36,7 @@ texture, no multisampling, 16 stalls with a texture each, and 24 residents. Each
 is a fresh page load; the finished runs wait in `sessionStorage`. At the end one result
 shows, with a button that copies it as JSON. `?bench=1` runs only the current settings.
 
-Settings come from the address, so a test on a phone is a link:
+These query parameters apply to the local benchmark only:
 
 | Setting | Effect |
 | --- | --- |
@@ -67,10 +67,9 @@ stall (`stall-2k.glb`, `stall-1k.glb`: one mesh, its lighting baked into one ETC
 texture, meshopt geometry), the stand-in resident (`resident.glb`: one skinned mesh, 19
 bones, `Idle` and `Walk`, an eight-colour palette that each resident replaces), and the
 lane texture (`ground.ktx2`, 3 m per repeat). They are MIT, like the rest of the
-repository. The scripts that make them move into the repository with the asset pipeline;
-until then the files are committed as built. Never commit a `.blend` file: it stores the
-path it was saved at.
+repository. The files are committed as built; their generators are not part of this
+benchmark. Never commit a `.blend` file: it stores the path it was saved at.
 
 The Basis transcoder that unpacks the textures ships with Three.js and uses
-`new Function` (Emscripten's embind), so the staging site's policy allows
+`new Function` (Emscripten's embind), so the benchmark preview policy allows
 `'unsafe-eval'` (`scripts/site.mjs`, `GAME_CSP`).
