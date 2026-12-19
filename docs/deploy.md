@@ -129,8 +129,8 @@ in this public file.
 
 ## Releasing
 
-Day to day, open a pull request and merge it when CI is green. Nothing reaches players
-yet. When `main` has something worth shipping:
+Day to day, the maintainer commits to `main` and pushes, and CI checks every push. Nothing
+reaches players yet. When `main` has something worth shipping:
 
 1. Make sure `main` is green in CI.
 2. Create and push a version tag on the latest `main`:
@@ -143,8 +143,7 @@ yet. When `main` has something worth shipping:
 
 3. The **Release** workflow checks that the tag is `vX.Y.Z` and on `main`, runs every CI
    check on it, builds it with version `X.Y.Z`, and creates a **draft release** with
-   `kerinciku-site-X.Y.Z.tar.gz` and `SHA256SUMS`, plus notes generated from the merged
-   pull requests.
+   `kerinciku-site-X.Y.Z.tar.gz` and `SHA256SUMS`, plus generated notes.
 4. Review the draft (GitHub → Releases): rewrite the notes for players and their parents,
    in Indonesian, saying what changed in the game rather than how. Then **Publish**.
 5. Publishing starts the **Deploy** workflow, which deploys exactly those files. It is
