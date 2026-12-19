@@ -1,9 +1,9 @@
-// Everything a player reads, in Indonesian, in one place: the new game keeps the rule
+// Everything a player reads, in Indonesian, in one place: the benchmark keeps the rule
 // that js/strings.js follows for the live game, so the text can be reviewed together.
 // Technical words with no everyday Indonesian form (fps, draw call, GPU) stay as they are.
 
 export const text = {
-  title: 'Jelajah Kerinci (versi uji)',
+  title: 'Jelajah Kerinci (prototipe pasar 3D)',
   loading: 'Memuat pasar…',
   loadFailed: (why: string) => `Gagal memuat: ${why}. Coba muat ulang halaman.`,
   noWebGL2: 'HP ini belum bisa menampilkan grafik 3D-nya: WebGL2 tidak tersedia.',
